@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO meta tags -->
+  <title>TextCraft | Text to PDF Converter · modern & instant</title>
+  <meta name="description"
+    content="Convert any text to PDF instantly in your browser. Live preview, word/char count, dark mode, orientation & font control. No backend.">
+  <meta name="keywords"
+    content="text to pdf, pdf generator, jsPDF, online converter, word counter, dark mode, web tool">
+  <meta name="author" content="TextCraft">
+  <!-- Open Graph / social -->
+  <meta property="og:title" content="TextCraft – polished text to PDF converter">
+  <meta property="og:description" content="Type, paste, style & download PDF. Clean UI, fully client-side.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630/1e293b/ffffff?text=PDF+craft">
+  <meta property="og:url" content="https://textcraft.demo">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- favicon placeholder (optional) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z'/></svg>">
+  <!-- link style (will be embedded but kept as separate file structure) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- jsPDF from CDN (lightweight) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+  <!-- semantic header + navigation -->
+  <header class="navbar glass">
+    <div class="logo">✒️ TextCraft</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">More</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button id="darkModeToggle" aria-label="Toggle dark mode" class="icon-btn">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- hero / tool header -->
+    <section class="tool-header">
+      <h1>Text → PDF <span class="gradient-text">studio</span></h1>
+      <p class="subhead">Write, tweak, and download polished PDFs. All in your browser.</p>
+    </section>
+
+    <!-- card with glass effect -->
+    <div class="card glass">
+      <!-- control bar: orientation, font size, pdf title -->
+      <div class="controls-panel">
+        <div class="control-group">
+          <label for="pdfTitle">📄 PDF title</label>
+          <input type="text" id="pdfTitle" placeholder="My document" value="TextCraft_doc">
+        </div>
+        <div class="control-group">
+          <label for="orientation">↻ orientation</label>
+          <select id="orientation">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="fontSize">🔤 font size</label>
+          <select id="fontSize">
+            <option value="10">10 px</option>
+            <option value="12" selected>12 px</option>
+            <option value="14">14 px</option>
+            <option value="16">16 px</option>
+            <option value="18">18 px</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- main textarea -->
+      <div class="textarea-section">
+        <textarea id="textInput" placeholder="Paste or type your text here ..."
+          rows="8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</textarea>
+      </div>
+
+      <!-- stats & action buttons row -->
+      <div class="stats-bar">
+        <div class="counters">
+          <span id="charCount">0 characters</span>
+          <span id="wordCount">0 words</span>
+        </div>
+        <div class="action-buttons">
+          <button id="copyTextBtn" class="secondary-btn" title="Copy to clipboard">📋 Copy</button>
+          <button id="clearTextBtn" class="secondary-btn">🗑️ Clear</button>
+          <button id="generatePdfBtn" class="primary-btn">⚡ Generate PDF</button>
+          <a id="downloadLink" class="download-btn" style="display:none;">📥 Download</a>
+        </div>
+      </div>
+
+      <!-- extra info / filename input (optional) -->
+      <div class="filename-row">
+        <label for="filename">📁 custom filename (optional)</label>
+        <div class="filename-input-group">
+          <input type="text" id="filename" placeholder="my_text" value="textcraft">
+          <span>.pdf</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- micro features list (semantic) -->
+    <section class="feature-highlights">
+      <div class="feature">✨ live character & word count</div>
+      <div class="feature">🎯 dark mode / light mode</div>
+      <div class="feature">📐 portrait / landscape</div>
+      <div class="feature">📎 copy with one click</div>
+    </section>
+  </main>
+
+  <!-- footer (simple) -->
+  <footer class="glass">
+    <p>&copy; 2025 TextCraft — pure browser PDF tool. No data leaves your device.</p>
+  </footer>
+
+  <!-- link to external script (separate file) -->
+  <script src="script.js"></script>
+  <!-- inline style linking is already in head, we also need style tag? no, style.css is separate. We'll write full style in style.css -->
+  <!-- but to respect file separation, style content is placed in style.css (see below) -->
+</body>
+
+</html>
